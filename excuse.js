@@ -1,21 +1,25 @@
+// console.log(generateExcuse());
+
+module.exports = generateExcuse;
+
 const excuses = [
-   " My cat ate my internet.",
-  "My computer needed a restart.",
-  "I forgot to set an alarm.",
-  "There was unexpected traffic.",
-  "My internet stopped working.",
-  "I got distracted by an important call.",
+  "My cat ate my internet.",
+  "My keyboard is on strike.",
+  "I was debugging my coffee.",
+  "My Wi-Fi was emotionally unavailable.",
+  "My CI/CD pipeline ate my homework.",
+  "My deployment pipeline needed emotional support."
 ];
 
-function getExcuses(index) {
-    return excuses[index]|| "No excuses found";
+function getExcuse(index) {
+  return excuses[index] || "No excuse found!";
 }
 
 function generateExcuse() {
   const index = Math.floor(Math.random() * excuses.length);
-  document.getElementById('excuse').innerText = getExcuses[index];
+  document.getElementById("excuse").innerText = getExcuse(index);
 }
 
-// console.log(generateExcuse());
-
-module.exports = generateExcuse;
+if (typeof module !== "undefined") {
+  module.exports = { getExcuse };
+}
